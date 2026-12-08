@@ -5,20 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Hallenturnier</title>
   <meta name="description" content="Live-Tabelle, Spielplan und Ergebnisse des Hallenturniers">
-  <meta name="theme-color" content="#0b6e4f">
+  <meta name="theme-color" content="#13294b">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="kopf">
     <div class="breite">
+      <p id="veranstalter" class="veranstalter" hidden></p>
       <h1 id="titel">Hallenturnier</h1>
       <p id="untertitel" class="untertitel"></p>
+      <p id="ort" class="ort"></p>
       <p class="status" id="status" aria-live="polite">
         <span class="punkt" aria-hidden="true"></span><span id="status-text">Lade Daten …</span>
       </p>
     </div>
   </header>
+  <div class="infoleiste"><div class="breite" id="infos"></div></div>
 
   <nav class="reiter" aria-label="Bereiche">
     <div class="breite">

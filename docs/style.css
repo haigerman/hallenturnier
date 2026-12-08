@@ -1,11 +1,12 @@
 :root {
-  --akzent: #0b6e4f;
+  --akzent: #13294b;
+  --gold: #f2b705;
   --hinter: #f2f4f3;
   --karte: #ffffff;
   --text: #17201c;
   --leise: #5f6b66;
   --linie: #e2e7e4;
-  --weiter: #e4f3ec;
+  --weiter: #e6eefb;
   --fav: #fff2b8;
   --fehler: #c0392b;
   --radius: 14px;
@@ -35,12 +36,38 @@ body {
   padding: calc(22px + env(safe-area-inset-top)) 0 18px;
 }
 .kopf h1 { margin: 0; font-size: clamp(1.5rem, 5vw, 2.2rem); letter-spacing: -.01em; }
-.untertitel { margin: 4px 0 0; opacity: .9; }
+.veranstalter {
+  margin: 0 0 4px; color: var(--gold); font-weight: 700; font-size: .8rem;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.untertitel { margin: 6px 0 0; font-weight: 600; }
+.ort { margin: 2px 0 0; opacity: .8; font-size: .92rem; }
+.infoleiste { background: var(--gold); color: #1c1600; font-weight: 700; font-size: .85rem; }
+.infoleiste .breite { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-top: 8px; padding-bottom: 8px; }
+.infoleiste[hidden] { display: none; }
 .status {
   display: inline-flex; align-items: center; gap: 8px;
   margin: 12px 0 0; padding: 4px 12px 4px 10px;
   background: rgba(0,0,0,.22); border-radius: 999px; font-size: .88rem;
 }
+.badge {
+  display: inline-block; color: #fff; font-size: .7rem; font-weight: 800; letter-spacing: .02em;
+  padding: 1px 6px; border-radius: 5px; vertical-align: 1px; text-transform: none;
+}
+.spiel .nr { display: inline-block; min-width: 22px; color: var(--leise); font-weight: 600; }
+.spiel .meta .ko { color: #7a5a00; background: var(--gold); padding: 0 6px; border-radius: 5px; font-size: .72rem; text-transform: uppercase; }
+.spiel.ko-spiel { background: #fffaea; margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
+.spiel.abschluss { background: #fff3c4; margin: 0 -14px -10px; padding: 10px 14px 12px; border-radius: 0 0 var(--radius) var(--radius); }
+.abschluss-text { font-weight: 800; }
+.filter { display: flex; gap: 6px; margin: 0 0 10px; flex-wrap: wrap; }
+.filter button {
+  font: inherit; font-weight: 600; font-size: .9rem; padding: 7px 14px; border-radius: 999px;
+  border: 1px solid var(--linie); background: #fff; color: var(--text); cursor: pointer;
+}
+.filter button.aktiv { background: var(--akzent); color: #fff; border-color: var(--akzent); }
+.gleichstand { background: #fff3c4; border-radius: 8px; padding: 8px 10px; margin: 8px 8px 4px; font-size: .88rem; }
+.tabellen-hinweis { font-size: .82rem; color: var(--leise); margin: 8px 8px 2px; }
+.sieger .endstand { font-size: .92rem; margin-top: 4px; }
 .status .punkt {
   width: 9px; height: 9px; border-radius: 50%; background: #5cf08f;
   box-shadow: 0 0 0 0 rgba(92,240,143,.7); animation: puls 2s infinite;
@@ -161,5 +188,23 @@ h3 {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .status .punkt { animation: none; }
+  .badge {
+  display: inline-block; color: #fff; font-size: .7rem; font-weight: 800; letter-spacing: .02em;
+  padding: 1px 6px; border-radius: 5px; vertical-align: 1px; text-transform: none;
+}
+.spiel .nr { display: inline-block; min-width: 22px; color: var(--leise); font-weight: 600; }
+.spiel .meta .ko { color: #7a5a00; background: var(--gold); padding: 0 6px; border-radius: 5px; font-size: .72rem; text-transform: uppercase; }
+.spiel.ko-spiel { background: #fffaea; margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
+.spiel.abschluss { background: #fff3c4; margin: 0 -14px -10px; padding: 10px 14px 12px; border-radius: 0 0 var(--radius) var(--radius); }
+.abschluss-text { font-weight: 800; }
+.filter { display: flex; gap: 6px; margin: 0 0 10px; flex-wrap: wrap; }
+.filter button {
+  font: inherit; font-weight: 600; font-size: .9rem; padding: 7px 14px; border-radius: 999px;
+  border: 1px solid var(--linie); background: #fff; color: var(--text); cursor: pointer;
+}
+.filter button.aktiv { background: var(--akzent); color: #fff; border-color: var(--akzent); }
+.gleichstand { background: #fff3c4; border-radius: 8px; padding: 8px 10px; margin: 8px 8px 4px; font-size: .88rem; }
+.tabellen-hinweis { font-size: .82rem; color: var(--leise); margin: 8px 8px 2px; }
+.sieger .endstand { font-size: .92rem; margin-top: 4px; }
+.status .punkt { animation: none; }
 }

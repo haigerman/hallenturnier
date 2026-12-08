@@ -45,7 +45,10 @@ Token kopieren – GitHub zeigt ihn nur einmal an. Am besten im Passwort-Manager
   (gelb markiert, „nicht übertragen“) und wird automatisch gesendet, sobald wieder Netz da ist.
 - Nach dem Speichern dauert es ca. **30–90 Sekunden**, bis die Homepage es zeigt
   (GitHub veröffentlicht die Seite neu).
-- K.-o.-Spiele mit Unentschieden: Die App fragt, wer das Neunmeterschießen gewonnen hat.
+- **Finale / Spiel um Platz 3 unentschieden:** Die App fragt, wer das Neunmeterschießen gewonnen hat.
+- **Gleichstand in einer Tabelle nach allen Kriterien** (Punkte, Tordifferenz, Tore, direkter
+  Vergleich): Die App zeigt oben einen gelben Hinweis. Unter **Tabellen** die Teams in der
+  Reihenfolge des Neunmeterschießens antippen (Sieger zuerst) und bestätigen.
 - Spiele, deren Teams noch nicht feststehen (z. B. Halbfinale vor Ende der Gruppe), lassen sich
   noch nicht eintragen.
 
@@ -72,8 +75,9 @@ Spiele in der Gruppenphase haben `"gruppe"`, K.-o.-Spiele verweisen auf Platzier
 (`{"gruppe": "A", "platz": 1}`) oder auf Sieger/Verlierer anderer Spiele (`{"sieger": "HF1"}`).
 Die Homepage setzt die Teams automatisch ein, sobald sie feststehen.
 
-Tabellen-Reihenfolge: Punkte (3/1/0) → Tordifferenz → mehr erzielte Tore.
-Herrscht danach immer noch Gleichstand, zeigt die Seite das an, statt zu raten.
+Tabellen-Reihenfolge (Feld `reihenfolge`): Punkte (3/1/0) → Tordifferenz → mehr erzielte Tore →
+direkter Vergleich (nur Spiele der gleichauf liegenden Teams untereinander) → Neunmeterschießen
+(wird in der App eingetragen und als `entscheidungen` in `ergebnisse.json` gespeichert).
 
 ## Technik
 - `docs/` – Homepage (HTML/CSS/JS, keine Abhängigkeiten)

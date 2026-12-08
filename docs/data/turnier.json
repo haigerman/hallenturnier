@@ -1,9 +1,15 @@
 {
-  "name": "Hallenturnier (Platzhalter)",
-  "datum": "2027-01-01",
-  "ort": "Sporthalle",
-  "spielzeit": "1 x 10 Minuten",
-  "farbe": "#0b6e4f",
+  "name": "Hallenturnier E1- & E2-Junioren",
+  "veranstalter": "SV Ruhpolding e.V.",
+  "datum": "2026-12-12",
+  "uhrzeit": "9:30 – ca. 12:30 Uhr",
+  "ort": "Sporthalle Ruhpolding · Mühlwinkl · 83324 Ruhpolding",
+  "infos": [
+    "Spielzeit 1 × 10 Min.",
+    "Wechsel 2 Min.",
+    "E1 Hin & Rück · E2 mit Finale"
+  ],
+  "farbe": "#13294b",
   "punkte": {
     "sieg": 3,
     "unentschieden": 1,
@@ -12,192 +18,241 @@
   "reihenfolge": [
     "punkte",
     "tordifferenz",
-    "tore"
+    "tore",
+    "direkter_vergleich",
+    "entscheidung"
+  ],
+  "klassen": [
+    {
+      "id": "E1",
+      "name": "E1-Junioren",
+      "farbe": "#1d4fc4"
+    },
+    {
+      "id": "E2",
+      "name": "E2-Junioren",
+      "farbe": "#16803c"
+    }
   ],
   "gruppen": [
     {
-      "id": "A",
-      "name": "Gruppe A",
+      "id": "E1",
+      "name": "Tabelle E1",
       "teams": [
-        "Team A1",
-        "Team A2",
-        "Team A3",
-        "Team A4"
-      ]
+        "SC Inzell 1",
+        "SV Ruhpolding 1",
+        "TSV Chieming 1"
+      ],
+      "markieren": [
+        1
+      ],
+      "hinweis": "Jeder gegen jeden mit Hin- und Rückspiel – die Tabelle ist der Endstand."
     },
     {
-      "id": "B",
-      "name": "Gruppe B",
+      "id": "E2",
+      "name": "E2 – Vorrunde",
       "teams": [
-        "Team B1",
-        "Team B2",
-        "Team B3",
-        "Team B4"
-      ]
+        "SV Ruhpolding 2",
+        "SV Ruhpolding 3",
+        "SC Inzell 2",
+        "TSV Chieming 2"
+      ],
+      "markieren": [
+        1,
+        2
+      ],
+      "hinweis": "Platz 1 und 2 spielen das Finale, Platz 3 und 4 um Platz 3."
     }
   ],
   "spiele": [
     {
       "id": "1",
-      "zeit": "10:00",
-      "gruppe": "A",
-      "heim": "Team A1",
-      "gast": "Team A2"
+      "zeit": "9:30",
+      "klasse": "E2",
+      "gruppe": "E2",
+      "heim": "SV Ruhpolding 2",
+      "gast": "SV Ruhpolding 3"
     },
     {
       "id": "2",
-      "zeit": "10:12",
-      "gruppe": "B",
-      "heim": "Team B1",
-      "gast": "Team B2"
+      "zeit": "9:42",
+      "klasse": "E1",
+      "gruppe": "E1",
+      "heim": "SC Inzell 1",
+      "gast": "SV Ruhpolding 1"
     },
     {
       "id": "3",
-      "zeit": "10:24",
-      "gruppe": "A",
-      "heim": "Team A3",
-      "gast": "Team A4"
+      "zeit": "9:54",
+      "klasse": "E2",
+      "gruppe": "E2",
+      "heim": "SC Inzell 2",
+      "gast": "TSV Chieming 2"
     },
     {
       "id": "4",
-      "zeit": "10:36",
-      "gruppe": "B",
-      "heim": "Team B3",
-      "gast": "Team B4"
+      "zeit": "10:06",
+      "klasse": "E1",
+      "gruppe": "E1",
+      "heim": "TSV Chieming 1",
+      "gast": "SC Inzell 1"
     },
     {
       "id": "5",
-      "zeit": "10:48",
-      "gruppe": "A",
-      "heim": "Team A1",
-      "gast": "Team A3"
+      "zeit": "10:18",
+      "klasse": "E2",
+      "gruppe": "E2",
+      "heim": "SV Ruhpolding 3",
+      "gast": "SC Inzell 2"
     },
     {
       "id": "6",
-      "zeit": "11:00",
-      "gruppe": "B",
-      "heim": "Team B1",
-      "gast": "Team B3"
+      "zeit": "10:30",
+      "klasse": "E1",
+      "gruppe": "E1",
+      "heim": "SV Ruhpolding 1",
+      "gast": "TSV Chieming 1"
     },
     {
       "id": "7",
-      "zeit": "11:12",
-      "gruppe": "A",
-      "heim": "Team A2",
-      "gast": "Team A4"
+      "zeit": "10:42",
+      "klasse": "E2",
+      "gruppe": "E2",
+      "heim": "TSV Chieming 2",
+      "gast": "SV Ruhpolding 2"
     },
     {
       "id": "8",
-      "zeit": "11:24",
-      "gruppe": "B",
-      "heim": "Team B2",
-      "gast": "Team B4"
+      "zeit": "10:54",
+      "klasse": "E1",
+      "gruppe": "E1",
+      "heim": "SV Ruhpolding 1",
+      "gast": "SC Inzell 1"
     },
     {
       "id": "9",
-      "zeit": "11:36",
-      "gruppe": "A",
-      "heim": "Team A1",
-      "gast": "Team A4"
+      "zeit": "11:06",
+      "klasse": "E2",
+      "gruppe": "E2",
+      "heim": "SC Inzell 2",
+      "gast": "SV Ruhpolding 2"
     },
     {
       "id": "10",
-      "zeit": "11:48",
-      "gruppe": "B",
-      "heim": "Team B1",
-      "gast": "Team B4"
+      "zeit": "11:18",
+      "klasse": "E1",
+      "gruppe": "E1",
+      "heim": "SC Inzell 1",
+      "gast": "TSV Chieming 1"
     },
     {
       "id": "11",
-      "zeit": "12:00",
-      "gruppe": "A",
-      "heim": "Team A2",
-      "gast": "Team A3"
+      "zeit": "11:30",
+      "klasse": "E2",
+      "gruppe": "E2",
+      "heim": "SV Ruhpolding 3",
+      "gast": "TSV Chieming 2"
     },
     {
       "id": "12",
-      "zeit": "12:12",
-      "gruppe": "B",
-      "heim": "Team B2",
-      "gast": "Team B3"
+      "zeit": "11:42",
+      "klasse": "E1",
+      "gruppe": "E1",
+      "heim": "TSV Chieming 1",
+      "gast": "SV Ruhpolding 1"
     },
     {
-      "id": "HF1",
-      "zeit": "12:24",
-      "runde": "Halbfinale",
-      "name": "1. Halbfinale",
-      "heim": {
-        "gruppe": "A",
-        "platz": 1
-      },
-      "gast": {
-        "gruppe": "B",
-        "platz": 2
-      }
-    },
-    {
-      "id": "HF2",
-      "zeit": "12:36",
-      "runde": "Halbfinale",
-      "name": "2. Halbfinale",
-      "heim": {
-        "gruppe": "B",
-        "platz": 1
-      },
-      "gast": {
-        "gruppe": "A",
-        "platz": 2
-      }
-    },
-    {
-      "id": "P3",
-      "zeit": "12:48",
+      "id": "13",
+      "zeit": "11:54",
+      "klasse": "E2",
       "runde": "Spiel um Platz 3",
-      "name": "Spiel um Platz 3",
+      "name": "E2 · Spiel um Platz 3",
       "heim": {
-        "verlierer": "HF1"
+        "gruppe": "E2",
+        "platz": 3
       },
       "gast": {
-        "verlierer": "HF2"
+        "gruppe": "E2",
+        "platz": 4
       }
     },
     {
-      "id": "F",
-      "zeit": "13:00",
+      "id": "14",
+      "zeit": "12:06",
+      "klasse": "E2",
       "runde": "Finale",
-      "name": "Finale",
+      "name": "E2 · Finale",
       "heim": {
-        "sieger": "HF1"
+        "gruppe": "E2",
+        "platz": 1
       },
       "gast": {
-        "sieger": "HF2"
+        "gruppe": "E2",
+        "platz": 2
       }
     }
   ],
-  "platzierungen": [
+  "abschluss": {
+    "zeit": "ca. 12:20",
+    "text": "Siegerehrung E1 & E2"
+  },
+  "endstand": [
     {
-      "platz": 1,
-      "team": {
-        "sieger": "F"
-      }
+      "titel": "E1-Junioren",
+      "klasse": "E1",
+      "plaetze": [
+        {
+          "platz": 1,
+          "team": {
+            "gruppe": "E1",
+            "platz": 1
+          }
+        },
+        {
+          "platz": 2,
+          "team": {
+            "gruppe": "E1",
+            "platz": 2
+          }
+        },
+        {
+          "platz": 3,
+          "team": {
+            "gruppe": "E1",
+            "platz": 3
+          }
+        }
+      ]
     },
     {
-      "platz": 2,
-      "team": {
-        "verlierer": "F"
-      }
-    },
-    {
-      "platz": 3,
-      "team": {
-        "sieger": "P3"
-      }
-    },
-    {
-      "platz": 4,
-      "team": {
-        "verlierer": "P3"
-      }
+      "titel": "E2-Junioren",
+      "klasse": "E2",
+      "plaetze": [
+        {
+          "platz": 1,
+          "team": {
+            "sieger": "14"
+          }
+        },
+        {
+          "platz": 2,
+          "team": {
+            "verlierer": "14"
+          }
+        },
+        {
+          "platz": 3,
+          "team": {
+            "sieger": "13"
+          }
+        },
+        {
+          "platz": 4,
+          "team": {
+            "verlierer": "13"
+          }
+        }
+      ]
     }
   ]
 }

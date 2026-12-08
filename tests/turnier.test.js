@@ -70,3 +70,66 @@ test('Korrektur: geändertes Ergebnis ersetzt das alte vollständig', () => {
   assert.strictEqual(blau.punkte, 3);
   assert.strictEqual(blau.spiele, 1);
 });
+
+// ---------- Echter Spielplan: direkter Vergleich & Neunmeterschießen ----------
+const echt = require('../docs/data/turnier.json');
+
+test('Spielplan: E1 doppelte Runde, E2 einfache Runde + Finale/Platz 3', () => {
+  const r = Turnier.berechne(echt, { spiele: {} });
+  assert.strictEqual(r.gruppen.E1.gesamt, 6);
+  assert.strictEqual(r.gruppen.E2.gesamt, 6);
+  assert.strictEqual(r.gesamt, 14);
+  assert.strictEqual(r.spiele.find((s) => s.id === '14').heim.label, '1. E2 – Vorrunde');
+});
+
+test('Direkter Vergleich entscheidet, wenn Punkte, Differenz und Tore gleich sind', () => {
+  // Ruhpolding 1 und Inzell 1: je 4 Punkte, 3:5 Tore. Direkt: 1:1 und 2:1 für Ruhpolding.
+  const erg = { spiele: {
+    2: { heim: 1, gast: 1 },  // Inzell 1 - Ruhpolding 1
+    8: { heim: 2, gast: 1 },  // Ruhpolding 1 - Inzell 1
+    6: { heim: 0, gast: 1 },  // Ruhpolding 1 - Chieming 1
+    12: { heim: 2, gast: 0 }, // Chieming 1 - Ruhpolding 1
+    4: { heim: 0, gast: 1 },  // Chieming 1 - Inzell 1
+    10: { heim: 0, gast: 2 }, // Inzell 1 - Chieming 1
+  } };
+  const t = Turnier.berechne(echt, erg).gruppen.E1.tabelle;
+  const inz = t.find((z) => z.team === 'SC Inzell 1');
+  const ruh = t.find((z) => z.team === 'SV Ruhpolding 1');
+  assert.deepStrictEqual([inz.punkte, inz.tordifferenz, inz.tore], [ruh.punkte, ruh.tordifferenz, ruh.tore]);
+  assert.deepStrictEqual(t.map((z) => [z.team, z.platz, z.geteilt]), [
+    ['TSV Chieming 1', 1, false], ['SV Ruhpolding 1', 2, false], ['SC Inzell 1', 3, false],
+  ]);
+});
+
+test('Kompletter Gleichstand -> Neunmeterschießen nötig, danach aufgelöst', () => {
+  const alle = {};
+  for (const s of echt.spiele.filter((x) => x.gruppe === 'E2')) alle[s.id] = { heim: 1, gast: 1 };
+  let r = Turnier.berechne(echt, { spiele: alle });
+  assert.deepStrictEqual(r.gruppen.E2.gleichstaende.length, 1);
+  assert.strictEqual(r.gruppen.E2.gleichstaende[0].length, 4);
+  assert.strictEqual(r.spiele.find((s) => s.id === '14').heim.name, null);
+
+  const reihenfolge = ['TSV Chieming 2', 'SC Inzell 2', 'SV Ruhpolding 3', 'SV Ruhpolding 2'];
+  r = Turnier.berechne(echt, { spiele: alle, entscheidungen: { E2: reihenfolge } });
+  assert.deepStrictEqual(r.gruppen.E2.tabelle.map((z) => z.team), reihenfolge);
+  assert.deepStrictEqual(r.gruppen.E2.gleichstaende, []);
+  assert.strictEqual(r.spiele.find((s) => s.id === '14').heim.name, 'TSV Chieming 2');
+  assert.strictEqual(r.spiele.find((s) => s.id === '13').gast.name, 'SV Ruhpolding 2');
+});
+
+test('Endstand E1 aus der Tabelle, E2 aus Finale und Spiel um Platz 3', () => {
+  // Jede Mannschaft hat eine feste "Stärke" = Tore pro Spiel -> eindeutige Tabellen
+  const staerke = {};
+  echt.gruppen.forEach((g) => g.teams.forEach((t, i) => { staerke[t] = i; }));
+  const erg = { spiele: {} };
+  for (const s of echt.spiele.filter((x) => x.gruppe)) erg.spiele[s.id] = { heim: staerke[s.heim], gast: staerke[s.gast] };
+  erg.spiele['13'] = { heim: 0, gast: 3 };
+  erg.spiele['14'] = { heim: 2, gast: 2, sieger: 'gast' };
+  const r = Turnier.berechne(echt, erg);
+  const e1 = r.endstand.find((e) => e.klasse === 'E1');
+  const e2 = r.endstand.find((e) => e.klasse === 'E2');
+  assert.ok(e1.plaetze.every((p) => p.team.name));
+  assert.ok(e2.plaetze.every((p) => p.team.name));
+  const f = r.spiele.find((s) => s.id === '14');
+  assert.strictEqual(e2.plaetze[0].team.name, f.gast.name);
+});

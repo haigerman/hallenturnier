@@ -9,7 +9,10 @@
   // ---------- Zustand ----------
   let turnier = null;
   let ergebnisDatei = { spiele: {} };
-  let ausstehend = [];        // [{ id, ergebnis | null, text }] – noch nicht auf GitHub
+  // Noch nicht auf GitHub: [{ art: 'spiel', id, ergebnis|null, text }]
+  //                     oder [{ art: 'entscheidung', id: Gruppe, reihenfolge|null, text }]
+  let ausstehend = [];
+  const nsAuswahl = {};       // Neunmeterschießen: angetippte Reihenfolge je Gleichstand
   let uebertragungLaeuft = false;
   let ladenLaeuft = false;
   let letzterFehler = null;
@@ -77,11 +80,28 @@
 
   /** Ergebnisse inkl. noch nicht übertragener Änderungen */
   function aktuelleErgebnisse() {
-    const spiele = Object.assign({}, ergebnisDatei.spiele || {});
-    for (const a of ausstehend) {
-      if (a.ergebnis) spiele[a.id] = a.ergebnis; else delete spiele[a.id];
+    const daten = {
+      spiele: Object.assign({}, ergebnisDatei.spiele || {}),
+      entscheidungen: Object.assign({}, ergebnisDatei.entscheidungen || {}),
+    };
+    for (const a of ausstehend) anwenden(daten, a);
+    return daten;
+  }
+
+  function anwenden(daten, a) {
+    if (a.art === 'entscheidung') {
+      daten.entscheidungen = daten.entscheidungen || {};
+      if (a.reihenfolge) daten.entscheidungen[a.id] = a.reihenfolge;
+      else delete daten.entscheidungen[a.id];
+      if (!Object.keys(daten.entscheidungen).length) delete daten.entscheidungen;
+    } else {
+      daten.spiele = daten.spiele || {};
+      if (a.ergebnis) daten.spiele[a.id] = a.ergebnis; else delete daten.spiele[a.id];
     }
-    return { spiele };
+  }
+
+  function istGleich(a, art, id) {
+    return (a.art || 'spiel') === art && a.id === id;
   }
 
   // ---------- GitHub ----------
@@ -114,7 +134,7 @@
 
   function commitNachricht(paket) {
     if (paket.length === 1) return paket[0].text;
-    return paket.length + ' Ergebnisse aktualisiert';
+    return paket.length + ' Änderungen übertragen';
   }
 
   async function uebertragen() {
@@ -127,9 +147,7 @@
         const daten = JSON.parse(datei.text);
         daten.spiele = daten.spiele || {};
         const paket = ausstehend.slice();
-        for (const a of paket) {
-          if (a.ergebnis) daten.spiele[a.id] = a.ergebnis; else delete daten.spiele[a.id];
-        }
+        for (const a of paket) anwenden(daten, a);
         daten.aktualisiert = new Date().toISOString();
         try {
           await nativ('schreiben', PFAD_ERGEBNISSE, JSON.stringify(daten, null, 2) + '\n',
@@ -168,7 +186,7 @@
         fehlerText(letzterFehler) + ' Antippen zum Wiederholen.';
       el.classList.add('fehler');
     } else if (ausstehend.length) {
-      el.textContent = ausstehend.length + ' Ergebnis(se) warten auf Übertragung';
+      el.textContent = ausstehend.length + (ausstehend.length === 1 ? ' Änderung wartet' : ' Änderungen warten') + ' auf Übertragung';
       el.classList.add('warnung');
     } else {
       el.textContent = '✓ Alles übertragen';
@@ -180,12 +198,23 @@
     return t.name ? esc(t.name) : '<i>' + esc(t.label) + '</i>';
   }
 
+  function klassenFarbe(id) {
+    const k = (turnier.klassen || []).find((x) => x.id === id);
+    return k && k.farbe ? k.farbe : '#5f6b66';
+  }
+
+  function badge(klasse) {
+    if (!klasse) return '';
+    return '<b class="badge" style="background:' + esc(klassenFarbe(klasse)) + '">' + esc(klasse) + '</b>';
+  }
+
   function zeichneSpiel(s, istNaechstes) {
-    const wartet = ausstehend.some((a) => a.id === s.id);
+    const wartet = ausstehend.some((a) => istGleich(a, 'spiel', s.id));
     const meta = ['Nr. ' + esc(s.id)];
     if (s.spiel.zeit) meta.push(esc(s.spiel.zeit));
     if (s.spiel.feld) meta.push('Feld ' + esc(s.spiel.feld));
-    meta.push(esc(s.ko ? s.name : s.runde));
+    if (s.ko) meta.push('<b class="ko">' + esc(s.spiel.runde || s.name) + '</b>');
+    else if (!s.klasse) meta.push(esc(s.runde));
     let erg = '<span class="erg offen">–:–</span>';
     if (s.ergebnis) {
       const nn = s.ko && s.ergebnis.heim === s.ergebnis.gast ? '<small>n.N.</small>' : '';
@@ -193,7 +222,7 @@
     }
     return '<button type="button" class="spiel' + (istNaechstes ? ' naechstes' : '') +
       (wartet ? ' wartet' : '') + '" data-id="' + esc(s.id) + '">' +
-      '<span class="meta">' + meta.join(' · ') +
+      '<span class="meta">' + (s.klasse ? badge(s.klasse) + ' ' : '') + meta.join(' · ') +
       (istNaechstes ? ' <b class="marke">als Nächstes</b>' : '') +
       (wartet ? ' <b class="marke warn">nicht übertragen</b>' : '') + '</span>' +
       '<span class="paarung"><span class="heim' + (s.sieger === 'heim' ? ' sieg' : '') + '">' + teamText(s.heim) +
@@ -207,14 +236,61 @@
     return ids.map((id) => {
       const g = r.gruppen[id];
       const weiter = r.weiter[id] || new Set();
-      return '<div class="karte"><h2>' + esc(g.name) + ' <small>' + g.gespielt + '/' + g.gesamt +
-        '</small></h2><table class="tabelle"><tr><th>#</th><th class="tm">Team</th><th>Sp</th><th>Tore</th><th>Diff</th><th>Pkt</th></tr>' +
+      let html = '<div class="karte"><h2>' + badge(g.gruppe.klasse || ((turnier.klassen || []).some((k) => k.id === id) ? id : '')) +
+        ' ' + esc(g.name) + ' <small>' + g.gespielt + '/' + g.gesamt +
+        ' Spiele</small></h2><table class="tabelle"><tr><th>#</th><th class="tm">Team</th><th>Sp</th><th>Tore</th><th>Diff</th><th>Pkt</th></tr>' +
         g.tabelle.map((z) => '<tr class="' + (weiter.has(z.platz) ? 'weiter' : '') + '"><td>' + z.platz +
           '.</td><td class="tm">' + esc(z.team) + '</td><td>' + z.spiele + '</td><td>' + z.tore + ':' +
           z.gegentore + '</td><td>' + (z.tordifferenz > 0 ? '+' : '') + z.tordifferenz +
           '</td><td><b>' + z.punkte + '</b></td></tr>').join('') +
-        '</table></div>';
+        '</table>';
+      g.gleichstaende.forEach((block, i) => {
+        const schluessel = id + '#' + i;
+        const auswahl = (nsAuswahl[schluessel] || []).filter((t) => block.includes(t));
+        html += '<div class="ns"><p><b>⚖ Gleichstand nach allen Kriterien.</b> Neunmeterschießen-Ergebnis eintragen: ' +
+          'Tippe die Teams in der Platzierung an, den Sieger zuerst.</p><div class="ns-teams">' +
+          block.map((t) => {
+            const pos = auswahl.indexOf(t);
+            return '<button type="button" class="knopf' + (pos >= 0 ? ' gewaehlt' : '') + '" data-ns="' +
+              esc(schluessel) + '" data-team="' + esc(t) + '">' + (pos >= 0 ? (pos + 1) + '. ' : '') + esc(t) + '</button>';
+          }).join('') + '</div></div>';
+      });
+      if (!g.gleichstaende.length && g.abgeschlossen && g.entscheidung && g.entscheidung.length) {
+        html += '<p class="klein ns-info">Neunmeterschießen eingetragen: ' + g.entscheidung.map(esc).join(' vor ') +
+          ' <button type="button" class="link" data-ns-loeschen="' + esc(id) + '">ändern</button></p>';
+      }
+      return html + '</div>';
     }).join('');
+  }
+
+  function nsTippen(schluessel, team) {
+    const r = Turnier.berechne(turnier, aktuelleErgebnisse());
+    const [gid, idx] = schluessel.split('#');
+    const g = r.gruppen[gid];
+    const block = g && g.gleichstaende[Number(idx)];
+    if (!block) return;
+    let auswahl = (nsAuswahl[schluessel] || []).filter((t) => block.includes(t));
+    auswahl = auswahl.includes(team) ? auswahl.filter((t) => t !== team) : auswahl.concat(team);
+    if (auswahl.length === block.length - 1) {
+      auswahl.push(block.find((t) => !auswahl.includes(t)));
+      if (!confirm('Neunmeterschießen ' + g.name + ':\n\n' + auswahl.map((t, i) => (i + 1) + '. ' + t).join('\n') + '\n\nSo speichern?')) {
+        delete nsAuswahl[schluessel];
+        zeichnen();
+        return;
+      }
+      delete nsAuswahl[schluessel];
+      const bisher = (aktuelleErgebnisse().entscheidungen || {})[gid] || [];
+      const neu = bisher.filter((t) => !block.includes(t)).concat(auswahl);
+      vormerken('entscheidung', gid, { reihenfolge: neu },
+        'Neunmeterschießen ' + g.name + ': ' + auswahl.join(' vor '));
+      return;
+    }
+    nsAuswahl[schluessel] = auswahl;
+    zeichnen();
+  }
+
+  function offeneGleichstaende(r) {
+    return Object.values(r.gruppen).filter((g) => g.gleichstaende.length).map((g) => g.name);
   }
 
   function zeichnen() {
@@ -235,11 +311,15 @@
     const naechstes = r.spiele.find((s) => !s.ergebnis);
     const spiele = filter === 'offen' ? r.spiele.filter((s) => !s.ergebnis) : r.spiele;
     if (!spiele.length) {
-      $('liste').innerHTML = '<p class="leer">Alle Spiele haben ein Ergebnis. 🎉<br>' +
+      $('liste').innerHTML = (offeneGleichstaende(r).length ? '<button type="button" class="ns-hinweis" data-filter-wechsel="tabellen">⚖ Gleichstand – Neunmeterschießen unter „Tabellen“ eintragen</button>' : '') +
+        '<p class="leer">Alle Spiele haben ein Ergebnis. 🎉<br>' +
         'Unter „Alle Spiele“ kannst du Ergebnisse korrigieren.</p>';
       return;
     }
-    $('liste').innerHTML = spiele.map((s) => zeichneSpiel(s, s === naechstes)).join('');
+    const offen = offeneGleichstaende(r);
+    const hinweis = offen.length ? '<button type="button" class="ns-hinweis" data-filter-wechsel="tabellen">⚖ Gleichstand in ' +
+      offen.map(esc).join(', ') + ' – Neunmeterschießen unter „Tabellen“ eintragen</button>' : '';
+    $('liste').innerHTML = hinweis + spiele.map((s) => zeichneSpiel(s, s === naechstes)).join('');
   }
 
   // ---------- Editor ----------
@@ -261,7 +341,10 @@
     const meta = [];
     if (s.spiel.zeit) meta.push(s.spiel.zeit + ' Uhr');
     if (s.spiel.feld) meta.push('Feld ' + s.spiel.feld);
-    if (!s.ko) meta.push(s.runde);
+    if (!s.ko) {
+      const k = (turnier.klassen || []).find((x) => x.id === s.klasse);
+      meta.push(k ? k.name : s.runde);
+    }
     $('editor-meta').textContent = meta.join(' · ');
     $('name-heim').textContent = s.heim.name || s.heim.label;
     $('name-gast').textContent = s.gast.name || s.gast.label;
@@ -293,9 +376,9 @@
     $('editor').hidden = true;
   }
 
-  function vormerken(id, ergebnis, text) {
-    ausstehend = ausstehend.filter((a) => a.id !== id);
-    ausstehend.push({ id, ergebnis, text });
+  function vormerken(art, id, inhalt, text) {
+    ausstehend = ausstehend.filter((a) => !istGleich(a, art, id));
+    ausstehend.push(Object.assign({ art, id, text }, inhalt));
     speichereLokal();
     zeichnen();
     uebertragen();
@@ -309,14 +392,14 @@
     const text = 'Ergebnis Spiel ' + s.id + ': ' + name(s.heim) + ' ' + editor.heim + ':' + editor.gast +
       ' ' + name(s.gast) + (ergebnis.sieger ? ' (n.N.)' : '');
     schliesseEditor();
-    vormerken(s.id, ergebnis, text);
+    vormerken('spiel', s.id, { ergebnis }, text);
   }
 
   function editorLoeschen() {
     const s = editor.s;
     if (!confirm('Ergebnis von Spiel ' + s.id + ' wirklich löschen?')) return;
     schliesseEditor();
-    vormerken(s.id, null, 'Ergebnis Spiel ' + s.id + ' gelöscht');
+    vormerken('spiel', s.id, { ergebnis: null }, 'Ergebnis Spiel ' + s.id + ' gelöscht');
   }
 
   // ---------- Einrichtung ----------
@@ -390,6 +473,18 @@
 
   // ---------- Ereignisse ----------
   $('liste').addEventListener('click', (ev) => {
+    const ns = ev.target.closest('[data-ns]');
+    if (ns) return nsTippen(ns.dataset.ns, ns.dataset.team);
+    const nsLoeschen = ev.target.closest('[data-ns-loeschen]');
+    if (nsLoeschen) {
+      if (confirm('Eingetragenes Neunmeterschießen entfernen und neu eingeben?')) {
+        vormerken('entscheidung', nsLoeschen.dataset.nsLoeschen, { reihenfolge: null },
+          'Neunmeterschießen ' + nsLoeschen.dataset.nsLoeschen + ' entfernt');
+      }
+      return;
+    }
+    const wechsel = ev.target.closest('[data-filter-wechsel]');
+    if (wechsel) return document.querySelector('.reiter [data-filter="' + wechsel.dataset.filterWechsel + '"]').click();
     const b = ev.target.closest('.spiel');
     if (b) oeffneEditor(b.dataset.id);
   });

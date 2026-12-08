@@ -1,5 +1,6 @@
 :root {
-  --akzent: #0b6e4f;
+  --akzent: #13294b;
+  --gold: #f2b705;
   --hinter: #f2f4f3;
   --text: #17201c;
   --leise: #5f6b66;
@@ -134,4 +135,18 @@ code { background: #e7ece9; padding: 1px 5px; border-radius: 5px; }
   position: fixed; left: 12px; right: 12px; bottom: 16px; z-index: 50;
   background: #17201c; color: #fff; padding: 12px 14px; border-radius: 12px;
   box-shadow: 0 4px 16px rgba(0,0,0,.25); font-size: .92rem;
+}
+
+/* Klassen, K.-o., Neunmeterschießen */
+.badge { color: #fff; font-size: .7rem; padding: 1px 6px; border-radius: 5px; margin-right: 2px; }
+.spiel .ko { background: var(--gold); color: #3a2c00; font-size: .7rem; padding: 1px 6px; border-radius: 5px; text-transform: uppercase; }
+.tabelle tr.weiter td { background: #e6eefb; }
+.ns { background: #fff4d6; border-radius: 12px; padding: 10px; margin-top: 10px; }
+.ns p { margin: 0 0 8px; font-size: .9rem; }
+.ns-teams .knopf { margin: 6px 0; text-align: left; }
+.ns-teams .knopf.gewaehlt { background: var(--akzent); color: #fff; border-color: var(--akzent); }
+.ns-info { margin: 8px 2px 0; }
+.ns-hinweis {
+  display: block; width: 100%; text-align: left; font: inherit; font-weight: 600; border: 0;
+  background: #fff4d6; color: #5a4300; border-radius: 12px; padding: 12px; margin-bottom: 10px;
 }
