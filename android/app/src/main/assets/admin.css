@@ -1,0 +1,137 @@
+:root {
+  --akzent: #0b6e4f;
+  --hinter: #f2f4f3;
+  --text: #17201c;
+  --leise: #5f6b66;
+  --linie: #e2e7e4;
+  --ok: #1c7c4a;
+  --warn: #b26a00;
+  --fehler: #c0392b;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--hinter); color: var(--text); }
+body { font-family: system-ui, Roboto, sans-serif; font-size: 16px; line-height: 1.4; user-select: none; }
+input { user-select: text; }
+[hidden] { display: none !important; }
+
+.seite { min-height: 100vh; background: var(--hinter); }
+.overlay { position: fixed; inset: 0; z-index: 10; overflow-y: auto; }
+
+.kopf {
+  background: var(--akzent); color: #fff; padding: 12px 14px 10px;
+  position: sticky; top: 0; z-index: 2;
+}
+.kopf h1 { font-size: 1.15rem; margin: 6px 0; flex: 1; }
+.kopf-zeile { display: flex; align-items: center; gap: 6px; }
+.kopf-meta { margin: 0 0 4px; opacity: .9; font-size: .9rem; }
+.icon {
+  background: rgba(255,255,255,.15); color: #fff; border: 0; border-radius: 10px;
+  width: 42px; height: 42px; font-size: 1.3rem;
+}
+.icon:active { background: rgba(255,255,255,.3); }
+
+.sync {
+  display: block; width: 100%; text-align: left; border: 0; border-radius: 10px;
+  padding: 8px 10px; margin: 6px 0 8px; font: inherit; font-size: .88rem; color: #fff;
+  background: rgba(0,0,0,.2);
+}
+.sync.ok { background: rgba(0,0,0,.18); }
+.sync.warnung { background: #e0a100; color: #231a00; }
+.sync.fehler { background: #ffe3df; color: #7a1c10; }
+.sync.laeuft { background: rgba(0,0,0,.25); }
+
+.reiter { display: flex; gap: 4px; background: rgba(0,0,0,.18); border-radius: 12px; padding: 3px; }
+.reiter button {
+  flex: 1; border: 0; background: transparent; color: #fff; font: inherit; font-weight: 600;
+  font-size: .9rem; padding: 8px 4px; border-radius: 9px;
+}
+.reiter button.aktiv { background: #fff; color: var(--akzent); }
+
+.inhalt { padding: 12px 12px 40px; }
+.leer { text-align: center; color: var(--leise); padding: 40px 10px; }
+.klein { font-size: .85rem; color: var(--leise); }
+
+/* Spiel-Liste */
+.spiel {
+  display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+  background: #fff; border: 2px solid transparent; border-radius: 14px;
+  padding: 10px 12px 12px; margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.06);
+}
+.spiel:active { background: #f7faf8; }
+.spiel.naechstes { border-color: var(--akzent); }
+.spiel.wartet { border-color: #e0a100; }
+.spiel .meta { display: block; font-size: .8rem; color: var(--leise); margin-bottom: 6px; }
+.marke { font-size: .7rem; background: var(--akzent); color: #fff; border-radius: 6px; padding: 1px 6px; margin-left: 4px; }
+.marke.warn { background: #e0a100; color: #231a00; }
+.paarung { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
+.paarung .heim { text-align: right; }
+.paarung .sieg { font-weight: 700; }
+.erg {
+  min-width: 62px; text-align: center; font-weight: 800; font-size: 1.15rem;
+  background: var(--hinter); border-radius: 8px; padding: 4px 8px; font-variant-numeric: tabular-nums;
+}
+.erg small { display: block; font-size: .65rem; color: var(--leise); }
+.erg.offen { color: var(--leise); font-weight: 600; background: transparent; border: 1px dashed var(--linie); }
+
+/* Tabellen */
+.karte { background: #fff; border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+.karte h2 { font-size: 1rem; margin: 0 0 8px; }
+.karte h2 small { color: var(--leise); font-weight: normal; }
+.tabelle { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tabelle th { font-size: .75rem; color: var(--leise); font-weight: 600; }
+.tabelle td, .tabelle th { padding: 6px 3px; text-align: center; border-bottom: 1px solid var(--linie); }
+.tabelle .tm { text-align: left; width: 100%; }
+.tabelle tr.weiter td { background: #e4f3ec; }
+
+/* Editor */
+.eingabe { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; gap: 8px; margin: 8px 0 18px; }
+.seite-team { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.team-name { font-weight: 700; font-size: 1.05rem; text-align: center; min-height: 2.8em; display: flex; align-items: center; }
+.tore { font-size: 4rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.doppelpunkt { font-size: 3rem; font-weight: 800; padding-top: 3.2em; color: var(--leise); }
+.zaehler {
+  width: 100%; max-width: 150px; height: 72px; border-radius: 16px; border: 0;
+  font-size: 2.2rem; font-weight: 700;
+}
+.zaehler.plus { background: var(--akzent); color: #fff; }
+.zaehler.minus { background: #fff; color: var(--text); border: 2px solid var(--linie); }
+.zaehler:active { transform: scale(.97); }
+.zaehler:disabled { opacity: .35; }
+
+.entscheidung { background: #fff4d6; border-radius: 14px; padding: 10px 12px 12px; margin-bottom: 14px; }
+.entscheidung p { margin: 0 0 8px; font-weight: 600; }
+.wahl { display: flex; gap: 8px; }
+.wahl .knopf { flex: 1; margin: 0; }
+.wahl .knopf.gewaehlt { background: var(--akzent); color: #fff; border-color: var(--akzent); }
+
+.bisher { color: var(--warn); font-size: .9rem; text-align: center; }
+
+/* Knöpfe & Felder */
+.knopf {
+  display: block; width: 100%; font: inherit; font-weight: 600; padding: 12px; margin: 8px 0;
+  border-radius: 12px; border: 2px solid var(--linie); background: #fff; color: var(--text);
+}
+.knopf.gross { padding: 16px; font-size: 1.05rem; }
+.knopf.primaer { background: var(--akzent); color: #fff; border-color: var(--akzent); }
+.knopf.gefahr { color: var(--fehler); border-color: #f1c6c0; }
+.knopf:disabled { opacity: .4; }
+.link { background: none; border: 0; padding: 0; font: inherit; color: var(--akzent); text-decoration: underline; font-weight: 600; }
+
+.schritte { padding-left: 22px; }
+.schritte li { margin-bottom: 6px; }
+code { background: #e7ece9; padding: 1px 5px; border-radius: 5px; }
+.feld { display: block; margin: 14px 0 6px; }
+.feld span { display: block; font-size: .85rem; color: var(--leise); margin-bottom: 4px; }
+.feld input {
+  width: 100%; font: inherit; padding: 14px; border-radius: 12px; border: 2px solid var(--linie); background: #fff;
+}
+.feld input:focus { outline: none; border-color: var(--akzent); }
+.meldung { padding: 10px 12px; border-radius: 10px; background: #fff; }
+.meldung.fehler { background: #ffe3df; color: #7a1c10; }
+
+.toast {
+  position: fixed; left: 12px; right: 12px; bottom: 16px; z-index: 50;
+  background: #17201c; color: #fff; padding: 12px 14px; border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25); font-size: .92rem;
+}

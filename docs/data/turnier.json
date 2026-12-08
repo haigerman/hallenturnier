@@ -1,0 +1,203 @@
+{
+  "name": "Hallenturnier (Platzhalter)",
+  "datum": "2027-01-01",
+  "ort": "Sporthalle",
+  "spielzeit": "1 x 10 Minuten",
+  "farbe": "#0b6e4f",
+  "punkte": {
+    "sieg": 3,
+    "unentschieden": 1,
+    "niederlage": 0
+  },
+  "reihenfolge": [
+    "punkte",
+    "tordifferenz",
+    "tore"
+  ],
+  "gruppen": [
+    {
+      "id": "A",
+      "name": "Gruppe A",
+      "teams": [
+        "Team A1",
+        "Team A2",
+        "Team A3",
+        "Team A4"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Gruppe B",
+      "teams": [
+        "Team B1",
+        "Team B2",
+        "Team B3",
+        "Team B4"
+      ]
+    }
+  ],
+  "spiele": [
+    {
+      "id": "1",
+      "zeit": "10:00",
+      "gruppe": "A",
+      "heim": "Team A1",
+      "gast": "Team A2"
+    },
+    {
+      "id": "2",
+      "zeit": "10:12",
+      "gruppe": "B",
+      "heim": "Team B1",
+      "gast": "Team B2"
+    },
+    {
+      "id": "3",
+      "zeit": "10:24",
+      "gruppe": "A",
+      "heim": "Team A3",
+      "gast": "Team A4"
+    },
+    {
+      "id": "4",
+      "zeit": "10:36",
+      "gruppe": "B",
+      "heim": "Team B3",
+      "gast": "Team B4"
+    },
+    {
+      "id": "5",
+      "zeit": "10:48",
+      "gruppe": "A",
+      "heim": "Team A1",
+      "gast": "Team A3"
+    },
+    {
+      "id": "6",
+      "zeit": "11:00",
+      "gruppe": "B",
+      "heim": "Team B1",
+      "gast": "Team B3"
+    },
+    {
+      "id": "7",
+      "zeit": "11:12",
+      "gruppe": "A",
+      "heim": "Team A2",
+      "gast": "Team A4"
+    },
+    {
+      "id": "8",
+      "zeit": "11:24",
+      "gruppe": "B",
+      "heim": "Team B2",
+      "gast": "Team B4"
+    },
+    {
+      "id": "9",
+      "zeit": "11:36",
+      "gruppe": "A",
+      "heim": "Team A1",
+      "gast": "Team A4"
+    },
+    {
+      "id": "10",
+      "zeit": "11:48",
+      "gruppe": "B",
+      "heim": "Team B1",
+      "gast": "Team B4"
+    },
+    {
+      "id": "11",
+      "zeit": "12:00",
+      "gruppe": "A",
+      "heim": "Team A2",
+      "gast": "Team A3"
+    },
+    {
+      "id": "12",
+      "zeit": "12:12",
+      "gruppe": "B",
+      "heim": "Team B2",
+      "gast": "Team B3"
+    },
+    {
+      "id": "HF1",
+      "zeit": "12:24",
+      "runde": "Halbfinale",
+      "name": "1. Halbfinale",
+      "heim": {
+        "gruppe": "A",
+        "platz": 1
+      },
+      "gast": {
+        "gruppe": "B",
+        "platz": 2
+      }
+    },
+    {
+      "id": "HF2",
+      "zeit": "12:36",
+      "runde": "Halbfinale",
+      "name": "2. Halbfinale",
+      "heim": {
+        "gruppe": "B",
+        "platz": 1
+      },
+      "gast": {
+        "gruppe": "A",
+        "platz": 2
+      }
+    },
+    {
+      "id": "P3",
+      "zeit": "12:48",
+      "runde": "Spiel um Platz 3",
+      "name": "Spiel um Platz 3",
+      "heim": {
+        "verlierer": "HF1"
+      },
+      "gast": {
+        "verlierer": "HF2"
+      }
+    },
+    {
+      "id": "F",
+      "zeit": "13:00",
+      "runde": "Finale",
+      "name": "Finale",
+      "heim": {
+        "sieger": "HF1"
+      },
+      "gast": {
+        "sieger": "HF2"
+      }
+    }
+  ],
+  "platzierungen": [
+    {
+      "platz": 1,
+      "team": {
+        "sieger": "F"
+      }
+    },
+    {
+      "platz": 2,
+      "team": {
+        "verlierer": "F"
+      }
+    },
+    {
+      "platz": 3,
+      "team": {
+        "sieger": "P3"
+      }
+    },
+    {
+      "platz": 4,
+      "team": {
+        "verlierer": "P3"
+      }
+    }
+  ]
+}

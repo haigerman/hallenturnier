@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hallenturnier</title>
+  <meta name="description" content="Live-Tabelle, Spielplan und Ergebnisse des Hallenturniers">
+  <meta name="theme-color" content="#0b6e4f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="kopf">
+    <div class="breite">
+      <h1 id="titel">Hallenturnier</h1>
+      <p id="untertitel" class="untertitel"></p>
+      <p class="status" id="status" aria-live="polite">
+        <span class="punkt" aria-hidden="true"></span><span id="status-text">Lade Daten …</span>
+      </p>
+    </div>
+  </header>
+
+  <nav class="reiter" aria-label="Bereiche">
+    <div class="breite">
+      <a href="#aktuell">Aktuell</a>
+      <a href="#tabellen">Tabellen</a>
+      <a href="#spielplan">Spielplan</a>
+    </div>
+  </nav>
+
+  <main class="breite">
+    <section id="aktuell" aria-labelledby="h-aktuell">
+      <h2 id="h-aktuell">Aktuell</h2>
+      <div id="aktuell-inhalt"><p class="leer">Lade …</p></div>
+    </section>
+
+    <section id="tabellen" aria-labelledby="h-tabellen">
+      <h2 id="h-tabellen">Tabellen</h2>
+      <div id="tabellen-inhalt"></div>
+      <p class="hinweis" id="regeln"></p>
+    </section>
+
+    <section id="spielplan" aria-labelledby="h-spielplan">
+      <h2 id="h-spielplan">Spielplan &amp; Ergebnisse</h2>
+      <p class="hinweis">Tipp: Tippe auf ein Team, um alle seine Spiele hervorzuheben.</p>
+      <div id="spielplan-inhalt"></div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <div class="breite">Die Seite aktualisiert sich automatisch – kein Neuladen nötig.</div>
+  </footer>
+
+  <script src="lib/turnier.js"></script>
+  <script src="js/seite.js"></script>
+</body>
+</html>

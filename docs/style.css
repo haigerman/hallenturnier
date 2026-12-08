@@ -1,0 +1,165 @@
+:root {
+  --akzent: #0b6e4f;
+  --hinter: #f2f4f3;
+  --karte: #ffffff;
+  --text: #17201c;
+  --leise: #5f6b66;
+  --linie: #e2e7e4;
+  --weiter: #e4f3ec;
+  --fav: #fff2b8;
+  --fehler: #c0392b;
+  --radius: 14px;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 56px; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--hinter);
+  color: var(--text);
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+}
+
+.breite { max-width: 880px; margin: 0 auto; padding: 0 14px; }
+
+/* ---------- Kopf ---------- */
+.kopf {
+  background: var(--akzent);
+  background-image: linear-gradient(135deg, rgba(255,255,255,.12), rgba(0,0,0,.18));
+  color: #fff;
+  padding: calc(22px + env(safe-area-inset-top)) 0 18px;
+}
+.kopf h1 { margin: 0; font-size: clamp(1.5rem, 5vw, 2.2rem); letter-spacing: -.01em; }
+.untertitel { margin: 4px 0 0; opacity: .9; }
+.status {
+  display: inline-flex; align-items: center; gap: 8px;
+  margin: 12px 0 0; padding: 4px 12px 4px 10px;
+  background: rgba(0,0,0,.22); border-radius: 999px; font-size: .88rem;
+}
+.status .punkt {
+  width: 9px; height: 9px; border-radius: 50%; background: #5cf08f;
+  box-shadow: 0 0 0 0 rgba(92,240,143,.7); animation: puls 2s infinite;
+}
+.status.fehler .punkt { background: #ffb3a8; animation: none; }
+@keyframes puls {
+  0% { box-shadow: 0 0 0 0 rgba(92,240,143,.7); }
+  70% { box-shadow: 0 0 0 8px rgba(92,240,143,0); }
+  100% { box-shadow: 0 0 0 0 rgba(92,240,143,0); }
+}
+
+/* ---------- Navigation ---------- */
+.reiter {
+  position: sticky; top: 0; z-index: 5;
+  background: rgba(255,255,255,.94);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--linie);
+}
+.reiter .breite { display: flex; gap: 4px; overflow-x: auto; }
+.reiter a {
+  padding: 12px 12px; color: var(--leise); text-decoration: none;
+  font-weight: 600; font-size: .95rem; white-space: nowrap;
+}
+.reiter a:hover, .reiter a:focus-visible { color: var(--akzent); }
+
+/* ---------- Inhalt ---------- */
+main { padding-bottom: 24px; }
+section { padding-top: 18px; }
+h2 { font-size: 1.15rem; margin: 6px 2px 10px; }
+h3 {
+  font-size: .82rem; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--leise); margin: 0 0 8px; display: flex; justify-content: space-between; gap: 8px;
+}
+.klein { font-size: .82rem; color: var(--leise); font-weight: normal; text-transform: none; letter-spacing: 0; }
+.hinweis { font-size: .85rem; color: var(--leise); margin: 6px 4px 10px; }
+.leer { color: var(--leise); }
+
+.karte {
+  background: var(--karte); border-radius: var(--radius);
+  padding: 14px 14px 10px; margin-bottom: 12px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 2px 10px rgba(0,0,0,.04);
+}
+
+.sieger {
+  display: flex; align-items: center; gap: 14px;
+  background: linear-gradient(135deg, #fff7d6, #ffe9a3);
+  padding-bottom: 14px;
+}
+.sieger .pokal { font-size: 2.4rem; }
+.sieger .gross { font-size: 1.4rem; font-weight: 800; }
+.endstand { margin: 0; padding-left: 26px; }
+.endstand li { padding: 3px 0; font-weight: 600; }
+
+.fortschritt { margin: 4px 4px 0; }
+.balken { height: 6px; background: var(--linie); border-radius: 99px; overflow: hidden; margin-bottom: 4px; }
+.balken span { display: block; height: 100%; background: var(--akzent); transition: width .4s; }
+
+/* ---------- Teams ---------- */
+.team {
+  font: inherit; color: inherit; background: none; border: 0; padding: 2px 4px; margin: -2px -4px;
+  border-radius: 6px; cursor: pointer; text-align: inherit;
+}
+.team.offen { color: var(--leise); font-style: italic; cursor: default; }
+.team.fav { background: var(--fav); }
+.team.sieg { font-weight: 700; }
+
+/* ---------- Spiele ---------- */
+.spiele { list-style: none; margin: 0; padding: 0; }
+.spiel { padding: 8px 0; border-top: 1px solid var(--linie); }
+.spiel:first-child { border-top: 0; padding-top: 2px; }
+.spiel .meta { font-size: .78rem; color: var(--leise); margin-bottom: 2px; }
+.paarung {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px;
+}
+.paarung .heim { text-align: right; justify-self: end; }
+.paarung .gast { text-align: left; justify-self: start; }
+.erg {
+  min-width: 64px; text-align: center; font-variant-numeric: tabular-nums;
+  font-weight: 800; font-size: 1.1rem; background: var(--hinter); border-radius: 8px; padding: 3px 8px;
+}
+.erg small { display: block; font-size: .65rem; font-weight: 600; color: var(--leise); line-height: 1; }
+.erg.offen { font-weight: 600; font-size: .9rem; color: var(--leise); background: transparent; border: 1px dashed var(--linie); }
+.spiel.mit-fav { background: linear-gradient(90deg, transparent, var(--fav) 15%, var(--fav) 85%, transparent); }
+
+/* ---------- Tabellen ---------- */
+.tabelle-karte { padding-left: 6px; padding-right: 6px; }
+.tabelle-karte h3 { padding: 0 8px; }
+.tabelle { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: .95rem; }
+.tabelle th {
+  font-size: .75rem; color: var(--leise); font-weight: 600; text-align: center;
+  padding: 4px 4px 6px; border-bottom: 1px solid var(--linie);
+}
+.tabelle td { text-align: center; padding: 8px 4px; border-bottom: 1px solid var(--linie); }
+.tabelle tr:last-child td { border-bottom: 0; }
+.tabelle .pl { width: 30px; color: var(--leise); }
+.tabelle .tm { text-align: left; width: 100%; }
+.tabelle .pk { font-weight: 800; }
+.tabelle tr.weiter td { background: var(--weiter); }
+.tabelle tr.weiter td.pl { box-shadow: inset 3px 0 0 var(--akzent); }
+.tabelle tr.mit-fav td { background: var(--fav); }
+
+@media (max-width: 460px) {
+  .tabelle .sun { display: none; }
+  .tabelle { font-size: .9rem; }
+}
+
+/* ---------- Fuß ---------- */
+.fuss { color: var(--leise); font-size: .82rem; text-align: center; padding: 10px 0 calc(28px + env(safe-area-inset-bottom)); }
+
+/* ---------- Große Bildschirme (z. B. Beamer in der Halle) ---------- */
+@media (min-width: 1100px) {
+  .breite { max-width: 1200px; }
+  main.breite { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  #aktuell { grid-column: 1 / -1; }
+  #aktuell-inhalt { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 12px; }
+  #aktuell-inhalt .fortschritt { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .status .punkt { animation: none; }
+}

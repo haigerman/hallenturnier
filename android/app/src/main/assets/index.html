@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Turnier-Admin</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- Einrichtung: Token eingeben -->
+  <section id="einrichtung" class="seite" hidden>
+    <div class="kopf"><h1>Turnier-Admin einrichten</h1></div>
+    <div class="inhalt">
+      <p>Damit nur du Ergebnisse eintragen kannst, braucht die App einen persönlichen
+        Zugangsschlüssel (Token) von GitHub. Er wird verschlüsselt nur auf diesem Handy gespeichert.</p>
+      <ol class="schritte">
+        <li>Auf GitHub anmelden und <button type="button" class="link" id="token-link">neuen Token erstellen</button>
+          („Fine-grained token“).</li>
+        <li><b>Repository access:</b> „Only select repositories“ → <code>hallenturnier</code></li>
+        <li><b>Permissions → Contents:</b> „Read and write“ (sonst nichts)</li>
+        <li><b>Expiration:</b> ein paar Tage nach dem Turnier</li>
+        <li>Token kopieren und hier einfügen:</li>
+      </ol>
+      <label class="feld">
+        <span>GitHub-Token</span>
+        <input id="token-eingabe" type="password" autocomplete="off" autocapitalize="off"
+               spellcheck="false" placeholder="github_pat_…">
+      </label>
+      <p id="token-meldung" class="meldung" hidden></p>
+      <button type="button" class="knopf primaer gross" id="token-speichern">Speichern &amp; prüfen</button>
+      <button type="button" class="knopf gross" id="token-abbrechen" hidden>Abbrechen</button>
+    </div>
+  </section>
+
+  <!-- Hauptansicht -->
+  <section id="haupt" class="seite" hidden>
+    <div class="kopf">
+      <div class="kopf-zeile">
+        <h1 id="titel">Turnier</h1>
+        <button type="button" class="icon" id="neu-laden" aria-label="Neu laden">⟳</button>
+        <button type="button" class="icon" id="einstellungen-oeffnen" aria-label="Einstellungen">⚙</button>
+      </div>
+      <button type="button" id="sync" class="sync"></button>
+      <div class="reiter" role="tablist">
+        <button type="button" data-filter="offen" class="aktiv">Offen</button>
+        <button type="button" data-filter="alle">Alle Spiele</button>
+        <button type="button" data-filter="tabellen">Tabellen</button>
+      </div>
+    </div>
+    <div class="inhalt" id="liste"></div>
+  </section>
+
+  <!-- Ergebnis eingeben -->
+  <section id="editor" class="seite overlay" hidden>
+    <div class="kopf">
+      <div class="kopf-zeile">
+        <button type="button" class="icon" id="editor-zu" aria-label="Zurück">←</button>
+        <h1 id="editor-titel">Ergebnis</h1>
+      </div>
+      <p id="editor-meta" class="kopf-meta"></p>
+    </div>
+    <div class="inhalt">
+      <div class="eingabe">
+        <div class="seite-team" data-seite="heim">
+          <div class="team-name" id="name-heim"></div>
+          <button type="button" class="zaehler plus" data-seite="heim" data-delta="1">+</button>
+          <div class="tore" id="tore-heim">0</div>
+          <button type="button" class="zaehler minus" data-seite="heim" data-delta="-1">−</button>
+        </div>
+        <div class="doppelpunkt">:</div>
+        <div class="seite-team" data-seite="gast">
+          <div class="team-name" id="name-gast"></div>
+          <button type="button" class="zaehler plus" data-seite="gast" data-delta="1">+</button>
+          <div class="tore" id="tore-gast">0</div>
+          <button type="button" class="zaehler minus" data-seite="gast" data-delta="-1">−</button>
+        </div>
+      </div>
+
+      <div id="entscheidung" class="entscheidung" hidden>
+        <p>Unentschieden im K.-o.-Spiel – wer hat das Neunmeterschießen gewonnen?</p>
+        <div class="wahl">
+          <button type="button" class="knopf" data-sieger="heim" id="sieger-heim"></button>
+          <button type="button" class="knopf" data-sieger="gast" id="sieger-gast"></button>
+        </div>
+      </div>
+
+      <p id="editor-bisher" class="bisher" hidden></p>
+      <button type="button" class="knopf primaer gross" id="editor-speichern">Ergebnis speichern</button>
+      <button type="button" class="knopf gefahr gross" id="editor-loeschen" hidden>Ergebnis löschen</button>
+    </div>
+  </section>
+
+  <!-- Einstellungen -->
+  <section id="einstellungen" class="seite overlay" hidden>
+    <div class="kopf">
+      <div class="kopf-zeile">
+        <button type="button" class="icon" id="einstellungen-zu" aria-label="Zurück">←</button>
+        <h1>Einstellungen</h1>
+      </div>
+    </div>
+    <div class="inhalt">
+      <button type="button" class="knopf gross" id="homepage-oeffnen">Homepage öffnen</button>
+      <button type="button" class="knopf gross" id="token-aendern">Token ändern</button>
+      <button type="button" class="knopf gefahr gross" id="token-entfernen">Token von diesem Handy löschen</button>
+      <p class="klein">Bei Verlust des Handys: Token auf GitHub unter Settings → Developer settings →
+        Personal access tokens löschen. Damit ist der Zugang sofort gesperrt.</p>
+      <p class="klein" id="version"></p>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="turnier.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
